@@ -11,11 +11,9 @@ APIKEY 提供方式：安装与注册过程中不处理或索取 APIKEY，不自
 ## AI 接入提示语
 
 ```text
-请在当前子应用接入 @lifewit/app-plugin-authorization-bridge，固定版本 1.0.0。
-Registry：http://192.168.20.172:8081/repository/lnp-plugin/
-
+请在当前子应用接入 @lifewit/app-plugin-authorization-bridge，固定版本 1.0.0。 Registry：https://nexus.lifewit.cn/repository/lnp-plugin/
 1. 阅读项目 AGENTS.md、相关 Skill 和实际安装包文档，核对版本与导出。
-2. 安装：pnpm add --save-exact @lifewit/app-plugin-authorization-bridge@1.0.0 --registry=http://192.168.20.172:8081/repository/lnp-plugin/
+2. 安装：pnpm add --save-exact @lifewit/app-plugin-authorization-bridge@1.0.0 --registry=https://nexus.lifewit.cn/repository/lnp-plugin/
 3. 在 server/authorization-bridge.ts 使用 /server 的 createAuthorizationBridge() 配置插件，在 server/plugins.ts 导入并注册到认证和 Authorization 插件之后。
 4. 保留现有 routes 和页面文件，不新增 authorization-pages.ts 或共用常量目录。直接在桥接配置填写页面 ID 和标题键，必须与现有路由的 authz.resource.id 和标题键一致；传入对应公开 locale。
 5. 保持 appId 稳定，版本与 locale 命名空间取自 package.json。保留本地认证和授权检查，不创建用户、API Key、角色或授权记录。安装过程中不处理或索取 APIKEY，安装完成后由用户手动提供。
