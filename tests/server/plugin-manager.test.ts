@@ -230,6 +230,7 @@ describe('local plugin releases', () => {
 
   it('rejects npm group targets before enqueueing a publication', async () => {
     const { root } = await fixture();
+    let requestUrl = '';
     const manager = new PluginManager(
       root,
       path.join(root, 'storage'),
@@ -238,11 +239,32 @@ describe('local plugin releases', () => {
         downloadRegistry: registry,
       },
       undefined,
-      async () => Response.json({ format: 'npm', type: 'group' }),
+      async (input) => {
+        requestUrl = String(input);
+        return Response.json({ format: 'npm', type: 'group' });
+      },
     );
     await expect(manager.assertHosted()).rejects.toMatchObject({
       reason: 'REGISTRY_READ_ONLY',
     });
+    expect(requestUrl).toBe(
+      'http://nexus.test/service/rest/v1/repositories/npm/hosted/group',
+    );
+  });
+
+  it('continues to npm authentication when Nexus hides hosted metadata', async () => {
+    const { root } = await fixture();
+    const manager = new PluginManager(
+      root,
+      path.join(root, 'storage'),
+      {
+        registry: 'https://nexus.test/repository/hosted/',
+        downloadRegistry: registry,
+      },
+      undefined,
+      async () => new Response(null, { status: 403 }),
+    );
+    await expect(manager.assertHosted()).resolves.toBeUndefined();
   });
 
   it('records a build failure without leaking command output and releases the plugin lock', async () => {

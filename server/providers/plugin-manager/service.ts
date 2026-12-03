@@ -358,7 +358,7 @@ export class PluginManager {
     try {
       response = await this.request(
         new URL(
-          `${match[1]}/service/rest/v1/repositories/${match[2]}`,
+          `${match[1]}/service/rest/v1/repositories/npm/hosted/${match[2]}`,
           registry.origin,
         ),
         { signal: AbortSignal.timeout(8000), redirect: 'error' },

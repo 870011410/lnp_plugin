@@ -11,19 +11,19 @@
 
 ## Nexus 配置与认证
 
-发布地址为 `http://192.168.20.172:8081/repository/lnp_nocobase_plugin/`，已通过 Nexus API 确认为 npm hosted。`http://192.168.20.172:8081/repository/lnp-plugin/` 是 npm group，只用于安装和下载；要通过 group 下载新发布的插件，需在 Nexus 管理后台的 Repositories 中将 hosted 仓库加入此 group 的成员列表。仓库页面的 URL 就是 npm registry URL。
+默认发布使用新域名下的 npm hosted 仓库 `https://nexus.lifewit.cn/repository/lnp_nocobase_plugin/`，安装和下载使用 npm group `https://nexus.lifewit.cn/repository/lnp-plugin/`。`lnp-plugin` 是 group，只读；如果 Nexus 上 hosted 仓库名称不同，请通过 `LNP_PLUGIN_REGISTRY` 覆盖发布地址。
 
 配置在服务端 `server/config/plugin-manager.ts` 声明，可在本地 `config.yml` 覆盖：
 
 ```yaml
 pluginManager:
-  registry: http://192.168.20.172:8081/repository/lnp_nocobase_plugin/
-  downloadRegistry: http://192.168.20.172:8081/repository/lnp-plugin/
+  registry: https://nexus.lifewit.cn/repository/lnp_nocobase_plugin/
+  downloadRegistry: https://nexus.lifewit.cn/repository/lnp-plugin/
 ```
 
 环境变量 `LNP_PLUGIN_REGISTRY` 和 `LNP_PLUGIN_DOWNLOAD_REGISTRY` 可覆盖上述地址。认证任选一种：
 
-- 在运行应用的同一操作系统用户下执行 `npm login --auth-type=legacy --registry=http://192.168.20.172:8081/repository/lnp_nocobase_plugin/`，交互输入有发布权限的 Nexus 账号。npm 将登录信息保存在该用户的 npm 配置中。
+- 在运行应用的同一操作系统用户下执行 `npm login --auth-type=legacy --registry=https://nexus.lifewit.cn/repository/lnp_nocobase_plugin/`，交互输入有发布权限的 Nexus 账号。如果覆盖了发布地址，登录时也使用该地址。npm 将登录信息保存在该用户的 npm 配置中。
 - 通过服务端环境变量 `LNP_PLUGIN_NPM_TOKEN` 注入此仓库的 npm Bearer token。Nexus 需启用 npm Bearer Token Realm；不要将普通 Nexus 密码当作 Bearer token。应用创建仅限目标 registry 路径的临时认证文件，发布后删除。
 
 应用不接收浏览器上传的账号密码，也不将 token 返回前端。发布前会验证仓库类型和 `npm whoami`；需要 Nexus 账号具备 hosted 仓库的读取、添加和编辑权限。若包内 `publishConfig.registry` 与应用配置不同，发布被拒绝。预发布版本使用 `beta` tag，其他版本使用 `latest`。真实 Nexus 发布仍需配置可用的认证；自动化测试使用临时本地 registry 验证真实 npm 协议，不向 Nexus 写入测试包。

@@ -12,8 +12,8 @@ export interface PluginManagerConfig {
 
 const pluginManager: AppConfigFactory<PluginManagerConfig> = defineAppConfig({
   defaults: {
-    registry: 'http://192.168.20.172:8081/repository/lnp_nocobase_plugin/',
-    downloadRegistry: 'http://192.168.20.172:8081/repository/lnp-plugin/',
+    registry: 'https://nexus.lifewit.cn/repository/lnp_nocobase_plugin/',
+    downloadRegistry: 'https://nexus.lifewit.cn/repository/lnp-plugin/',
   },
   env: {
     LNP_PLUGIN_REGISTRY: envString('registry'),

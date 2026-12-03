@@ -69,7 +69,12 @@ describe('plugin manager API security', () => {
     const overview = await admin.fetch('/pluginManager');
     expect(overview.status).toBe(200);
     const body = await overview.json();
-    expect(body.data.registry).toContain('/lnp_nocobase_plugin/');
+    expect(body.data.registry).toBe(
+      'https://nexus.lifewit.cn/repository/lnp_nocobase_plugin/',
+    );
+    expect(body.data.downloadRegistry).toBe(
+      'https://nexus.lifewit.cn/repository/lnp-plugin/',
+    );
     expect(body.data.tokenConfigured).toBe(true);
     expect(JSON.stringify(body)).not.toContain('synthetic-private-token');
     const member = {
