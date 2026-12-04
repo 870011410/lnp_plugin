@@ -1,0 +1,1 @@
+{"version":3,"file":"lbp-auth__add_sso_session_handle.d.ts","sourceRoot":"","sources":["../../../../server/database/migrations/lbp-auth__add_sso_session_handle.ts"],"names":[],"mappings":"AAAA,OAAO,EAAmB,KAAK,mBAAmB,EAAE,MAAM,cAAc,CAAC;AAEzE,QAAA,MAAM,SAAS,EAAE,mBAYf,CAAC;AAEH,eAAe,SAAS,CAAC"}

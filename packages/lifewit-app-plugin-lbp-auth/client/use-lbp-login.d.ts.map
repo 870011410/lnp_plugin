@@ -1,0 +1,1 @@
+{"version":3,"file":"use-lbp-login.d.ts","sourceRoot":"","sources":["../../client/use-lbp-login.ts"],"names":[],"mappings":"AAIA,OAAO,QAAQ,sBAAsB,CAAC;IACpC,UAAU,eAAe;QACvB,GAAG,EAAE;YAAE,SAAS,CAAC,EAAE,OAAO,CAAA;SAAE,CAAC;KAC9B;CACF;AAED;;;GAGG;AACH,wBAAgB,WAAW;;;;oCAatB;QACD,MAAM,EAAE,MAAM,CAAC;QACf,QAAQ,EAAE,MAAM,CAAC;KAClB,KAAG,OAAO,CAAC,OAAO,CAAC;EAkCrB"}

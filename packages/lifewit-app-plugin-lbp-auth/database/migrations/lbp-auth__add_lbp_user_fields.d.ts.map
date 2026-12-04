@@ -1,0 +1,1 @@
+{"version":3,"file":"lbp-auth__add_lbp_user_fields.d.ts","sourceRoot":"","sources":["../../../../server/database/migrations/lbp-auth__add_lbp_user_fields.ts"],"names":[],"mappings":"AAAA,OAAO,EAAmB,KAAK,mBAAmB,EAAE,MAAM,cAAc,CAAC;AAEzE;;;;;;;;;GASG;AACH,QAAA,MAAM,SAAS,EAAE,mBAcf,CAAC;AAEH,eAAe,SAAS,CAAC"}

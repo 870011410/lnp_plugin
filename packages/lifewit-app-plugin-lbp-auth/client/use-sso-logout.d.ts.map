@@ -1,0 +1,1 @@
+{"version":3,"file":"use-sso-logout.d.ts","sourceRoot":"","sources":["../../client/use-sso-logout.ts"],"names":[],"mappings":"AAIA,OAAO,QAAQ,sBAAsB,CAAC;IACpC,UAAU,eAAe;QACvB,GAAG,EAAE;YAAE,OAAO,CAAC,EAAE,OAAO,CAAA;SAAE,CAAC;KAC5B;CACF;AAED,wBAAgB,YAAY;;;kBAMD,OAAO,CAAC,OAAO,CAAC;EAsB1C"}

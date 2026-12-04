@@ -1,0 +1,35 @@
+{
+  "name": "@lifewit/app-plugin-lbp-auth",
+  "version": "1.0.10",
+  "type": "module",
+  "description": "LBP SSO authentication plugin for NocoBase applications",
+  "exports": {
+    "./server": {
+      "types": "./server/index.d.ts",
+      "import": "./server/index.js"
+    },
+    "./client": {
+      "types": "./client/index.d.ts",
+      "import": "./client/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "server",
+    "client",
+    "database",
+    "docs",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "@nocobase/app-client": "*",
+    "@nocobase/app-plugin-authentication": "*",
+    "@nocobase/app-server": "*",
+    "@nocobase/db": "*",
+    "@nocobase/i18n": "*",
+    "@nocobase/session": "*",
+    "better-auth": "*",
+    "react": "*",
+    "zod": "*"
+  }
+}
